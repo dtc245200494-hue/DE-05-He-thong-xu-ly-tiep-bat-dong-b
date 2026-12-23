@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+option csharp_namespace = "FileProcessing.Grpc";
+
+package filemonitor;
+
+service FileMonitor {
+  rpc GetJobStatus (JobStatusRequest) returns (JobStatusReply);
+  rpc WatchJobProgress (JobStatusRequest) returns (stream JobProgressEvent);
+  rpc GetSystemSummary (SummaryRequest) returns (SummaryReply);
+}
+
+message JobStatusRequest {
+  string job_id = 1;
+}
+
+message JobStatusReply {
+  string job_id = 1;
+  string file_id = 2;
+  string original_file_name = 3;
+  string operation = 4;
+  string status = 5;
+  int32 priority = 6;
+  string worker_name = 7;
+  int32 attempt_count = 8;
+  string result_file_name = 9;
+  int64 result_size_bytes = 10;
+  string error_message = 11;
+  string updated_at = 12;
+}
+
+message JobProgressEvent {
+  int32 step = 1;
+  string job_id = 2;
+  string status = 3;
+  string worker_name = 4;
+  string message = 5;
+  string timestamp = 6;
+}
+
+message SummaryRequest {}
+
+message SummaryReply {
+  int32 total_files = 1;
+  int32 pending_jobs = 2;
+  int32 processing_jobs = 3;
+  int32 completed_jobs = 4;
+  int32 failed_jobs = 5;
+}

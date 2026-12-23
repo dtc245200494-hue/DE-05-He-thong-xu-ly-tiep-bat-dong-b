@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FileProcessing.Contracts/FileProcessing.Contracts.csproj" />
+    <Project Path="src/FileProcessing.Data/FileProcessing.Data.csproj" />
+    <Project Path="src/File.Api/File.Api.csproj" />
+    <Project Path="src/Processing.Worker/Processing.Worker.csproj" />
+    <Project Path="src/FileMonitor.GrpcClient/FileMonitor.GrpcClient.csproj" />
+  </Folder>
+</Solution>

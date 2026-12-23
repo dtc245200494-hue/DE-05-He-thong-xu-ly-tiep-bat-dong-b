@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.vscode/
+.DS_Store
+*.user
+*.suo
+storage/
+*.db
+*.db-shm
+*.db-wal
